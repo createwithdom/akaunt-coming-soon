@@ -1,3 +1,4 @@
+
 # akaunt – Coming Soon
 
 A temporary landing page for **akaunt**, a Kenyan-focused personal finance platform.
@@ -28,37 +29,36 @@ This is a standalone HTML project. It does not require PHP, Node.js, a database,
 - Python 3 (for the optional local development server)
 - A modern web browser
 
-### Start the local server
+### Start the Local Server
 
 Open a terminal inside the project directory and run:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-Then open:
+Then open the following address in your browser:
 
 http://127.0.0.1:8000
 
-To stop the server, press Ctrl + C in the terminal.
+To stop the server, press `Ctrl + C` in the terminal.
 
-You can also open index.html directly in a web browser.
+Alternatively, you can open `index.html` directly in a web browser.
 
-
-###Technologies
+## Technologies
 
 - HTML5
 - CSS3
 - Vanilla JavaScript
+
 No external frameworks or libraries are required.
 
-
-###Project Status
+## Project Status
 
 Temporary coming-soon landing page – active.
 
+## Brand
 
-###Brand
-
-akaunt
+**akaunt**
 
 Website: https://akaunt.co.ke
