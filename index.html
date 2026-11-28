@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b211b">
+  <meta name="description" content="Something thoughtful is taking shape. akaunt is coming soon.">
+  <title>akaunt — coming soon</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --forest: #0b211b;
+      --forest-2: #102d24;
+      --cream: #f2eee3;
+      --muted: #b4c0b7;
+      --gold: #c9a96a;
+      --line: rgba(239, 236, 222, .14);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--forest); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      color: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 78% 42%, rgba(43, 103, 75, .28), transparent 37%),
+        radial-gradient(ellipse at 14% 92%, rgba(201, 169, 106, .09), transparent 32%),
+        linear-gradient(135deg, #091b16 0%, #0d261f 52%, #0a1d18 100%);
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    .page {
+      position: relative; z-index: 1; min-height: 100vh;
+      width: min(1240px, calc(100% - 64px)); margin: 0 auto;
+      display: flex; flex-direction: column;
+    }
+    header {
+      height: 104px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      animation: appear .9s ease both;
+    }
+    .wordmark {
+      font-size: 1.55rem; font-weight: 680; letter-spacing: -.075em;
+      text-decoration: none; color: var(--cream);
+    }
+    .wordmark span { color: var(--gold); }
+    .status {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #d1d8d0; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .status::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 13px rgba(201,169,106,.85);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    main {
+      flex: 1; display: grid; grid-template-columns: 1.05fr .95fr;
+      align-items: center; gap: 5vw; padding: 42px 0 58px;
+    }
+    .copy { max-width: 590px; position: relative; z-index: 2; }
+    .eyebrow {
+      color: var(--gold); font-size: .72rem; letter-spacing: .24em;
+      text-transform: uppercase; margin: 0 0 26px;
+      animation: rise .9s .12s both;
+    }
+    h1 {
+      font-size: clamp(3.5rem, 7.4vw, 6.8rem); line-height: .98;
+      letter-spacing: -.075em; font-weight: 560; margin: 0;
+      animation: rise 1s .22s both;
+    }
+    h1 em { color: var(--gold); font-style: normal; }
+    .intro {
+      max-width: 430px; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.14rem);
+      line-height: 1.8; margin: 30px 0 0;
+      animation: rise 1s .34s both;
+    }
+    .coming {
+      margin-top: 42px; display: inline-flex; align-items: center; gap: 14px;
+      color: var(--cream); font-size: .76rem; letter-spacing: .19em; text-transform: uppercase;
+      animation: rise 1s .46s both;
+    }
+    .coming::after { content: ""; width: 48px; height: 1px; background: var(--gold); opacity: .8; }
+    .visual {
+      min-height: 480px; display: grid; place-items: center; position: relative;
+      animation: appear 1.4s .25s both;
+    }
+    .halo {
+      width: min(39vw, 490px); aspect-ratio: 1; position: relative; border-radius: 50%;
+      display: grid; place-items: center;
+      background: radial-gradient(circle, rgba(41,91,67,.22) 0 23%, rgba(17,48,37,.1) 48%, transparent 70%);
+    }
+    .halo::before, .halo::after {
+      content: ""; position: absolute; inset: 5%; border: 1px solid rgba(201,169,106,.23);
+      border-radius: 50%; transform: rotate(-24deg) scaleY(.78);
+      animation: orbit 24s linear infinite;
+    }
+    .halo::after {
+      inset: 15%; border-color: rgba(218,229,215,.13);
+      transform: rotate(34deg) scaleY(.78); animation-duration: 32s; animation-direction: reverse;
+    }
+    .ring {
+      position: absolute; width: 74%; height: 74%; border-radius: 50%;
+      border: 1px solid rgba(221,231,217,.13); transform: rotate(35deg) scaleY(.48);
+      box-shadow: 0 0 45px rgba(94,151,111,.06);
+    }
+    .coin {
+      width: 39%; aspect-ratio: 1; border-radius: 50%; position: relative;
+      display: grid; place-items: center; isolation: isolate;
+      background: linear-gradient(145deg, #e1c78f, #a77e42 48%, #e2c98e);
+      box-shadow: 0 0 70px rgba(201,169,106,.16), inset 0 0 0 1px rgba(255,255,255,.34), inset 0 0 0 9px rgba(65,54,31,.13);
+      animation: float 6s ease-in-out infinite;
+    }
+    .coin::before {
+      content: ""; position: absolute; inset: 9%; border: 1px solid rgba(68,53,27,.35);
+      border-radius: 50%;
+    }
+    .coin::after {
+      content: ""; position: absolute; inset: -13%; border-radius: 50%;
+      border: 1px solid rgba(201,169,106,.18); filter: blur(.2px);
+    }
+    .mark {
+      color: #26372b; font-family: Georgia, serif; font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 500; letter-spacing: -.1em; transform: translateX(-.04em);
+      text-shadow: 0 1px rgba(255,255,255,.25);
+    }
+    .spark {
+      position: absolute; width: 6px; height: 6px; border-radius: 50%;
+      background: #d7bd85; box-shadow: 0 0 16px rgba(215,189,133,.8);
+    }
+    .s1 { top: 17%; right: 18%; }
+    .s2 { bottom: 20%; left: 15%; width: 4px; height: 4px; opacity: .65; }
+    .s3 { top: 47%; left: 3%; width: 3px; height: 3px; opacity: .5; }
+    footer {
+      min-height: 76px; border-top: 1px solid var(--line); display: flex;
+      justify-content: space-between; align-items: center; gap: 20px;
+      color: rgba(209,216,208,.58); font-size: .72rem; letter-spacing: .06em;
+      animation: appear 1s .65s both;
+    }
+    footer .right { color: rgba(201,169,106,.8); letter-spacing: .14em; text-transform: uppercase; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pulse { 0%,100% { opacity: .55; box-shadow: 0 0 5px rgba(201,169,106,.4); } 50% { opacity: 1; box-shadow: 0 0 16px rgba(201,169,106,1); } }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-13px) rotate(1deg); } }
+    @keyframes orbit { from { rotate: 0deg; } to { rotate: 360deg; } }
+    @media (max-width: 760px) {
+      body { overflow: auto; }
+      .page { width: min(100% - 40px, 560px); min-height: 100svh; }
+      header { height: 78px; }
+      .wordmark { font-size: 1.38rem; }
+      .status { font-size: .62rem; letter-spacing: .12em; }
+      main { grid-template-columns: 1fr; gap: 0; padding: 70px 0 26px; align-content: center; }
+      .copy { order: 1; }
+      .eyebrow { margin-bottom: 21px; font-size: .65rem; }
+      h1 { font-size: clamp(3.4rem, 15vw, 5.2rem); }
+      .intro { margin-top: 22px; font-size: 1rem; }
+      .coming { margin-top: 30px; }
+      .visual { order: 2; min-height: 270px; margin-top: 15px; }
+      .halo { width: min(76vw, 330px); }
+      .mark { font-size: 4rem; }
+      footer { min-height: 66px; font-size: .62rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="wordmark" href="#" aria-label="akaunt home">akaunt<span>.</span></a>
+      <div class="status">Something is taking shape</div>
+    </header>
+
+    <main>
+      <section class="copy" aria-labelledby="headline">
+        <p class="eyebrow">A little more clarity. A lot more possibility.</p>
+        <h1 id="headline">Your money,<br>in a <em>new</em><br>light.</h1>
+        <p class="intro">A fresh perspective on the way we think about money is on its way. Thoughtfully made, with our world in mind.</p>
+        <div class="coming">Coming soon</div>
+      </section>
+
+      <div class="visual" aria-hidden="true">
+        <div class="halo">
+          <div class="ring"></div>
+          <div class="coin"><span class="mark">a.</span></div>
+          <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>© <span id="year">2026</span> akaunt. All in good time.</span>
+      <span class="right">Made with Kenya in mind</span>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
